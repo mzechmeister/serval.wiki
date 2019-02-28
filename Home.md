@@ -14,3 +14,11 @@ For a complete list type `serval -?` or see [serval.py#L2168](https://github.com
  See also the `-rvguess` option.
 * `-pdb`: Python debugger mode. If the program crashes, it stops at this position instead of exiting. Variables can be inspected.
 * `-bp`: Breakpoints. A list of break points (line numbers) can be specified. The program will halt at those lines and [python debugger nagivation](https://docs.python.org/3/library/pdb.html#pdbcommand-next) can be used. Note, right after start a `c` (continue) must be entered.
+
+### srv: Inspecting the RV results
+For quick analysis. All gnuplot plot have hypertext.
+* `-rv`: RVs as time series
+* `-rvo`: RVs as time series + the RVo as time series color-coded by order
+* `-rvno`: RVs as time series (top panel) + the RVn as function of wavelengths (order o, bottom panel) 
+* `-x`: RV-CRX-dLW cross-correlation plot
+* `-dlw`: dLW time series

@@ -4,7 +4,7 @@
 
 For a complete list type `serval -?`, below or see [serval.py#L2168](https://github.com/mzechmeister/serval/blob/master/src/serval.py#L2168).
 
-* `-look`: set of apertures (orders) to view in the last step of RV fitting (zero based indexing). Examples: `-look` (all orders), `-look 30::2` (every second order starting with order 30), `-look 25,33,35`.
+* `-look`: set of apertures (orders) to view in the last step of RV fitting (zero based indexing). Examples: `-look` (all orders), `-look 30::2` (every second order starting with order 30), `-look [25,33,35]`.
 * `-lookt`: Watch the template creation ("coadding"). Orders can be selected; examples see `-look`.
 * `-tplrv`: Absolute RV of the template [km/s]. This is needed only for index measurements to place the windows on the lines. The option `-looki` (indices) can be used to check their correct position.<br>
     The default is `None` for CARM_NIR and otherwise `'auto'`. An explicite value can be specified, too.<br>
@@ -13,7 +13,7 @@ For a complete list type `serval -?`, below or see [serval.py#L2168](https://git
   * `'auto'` this tries: (1) from header of the observations, (2) target online request. In case the option is used along with `-tpl`, the template header scanned (or put to 0 km/s for `-tpl phoe`)<br>
  See also the `-rvguess` option.
 * `-pdb`: Python debugger mode. If the program crashes, it stops at this position instead of exiting. Variables can be inspected.
-* `-bp`: Breakpoints. A list of break points (line numbers) can be specified. The program will halt at those lines and [python debugger nagivation](https://docs.python.org/3/library/pdb.html#pdbcommand-next) can be used. Note, right after start a `c` (continue) must be entered.
+* `-inst`: each file named `inst_*.py` is handled as an instrument. New instruments can thus be added with a new file. The module is responsible for parsing the header and providing the spectral data.
 
 ### srv: Inspecting the RV results
 For quick analysis. All gnuplot plot have hypertext.
@@ -123,3 +123,11 @@ optional arguments:
    usage example:
    serval tag dir_or_filelist -targ gj699 -snmin 10 -oset 40:
 ```
+
+* `dir_or_inputlist`  Directory name with reduced data fits/tar or a file listing the spectra (only suffixes .txt or .lis accepted). Pipes are also accepted. For an input list, first column should specify the filepath/filename, remaining columns are ignored and can be used for comments. If a listed file is not found, it is ignored (I often put a comment '#' to exclude spectra.)<br>
+  Examples:
+  * `/data/HARPS/gj699/`
+  * `gj699_filtered.lis`
+  * `<(grep -v 2008-07 gj699.lis)`
+* `-bp`: Breakpoints. A list of break points (line numbers) can be specified. The program will halt at those lines and [python debugger nagivation](https://docs.python.org/3/library/pdb.html#pdbcommand-next) can be used. Note, right after start a `c` (continue) must be entered.
+

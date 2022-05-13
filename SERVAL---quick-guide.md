@@ -1,5 +1,3 @@
-## SERVAL
-
 ### Quick-tips for some SERVAL options
 
 For a complete list type `serval -?`, below or see [serval.py#L2168](https://github.com/mzechmeister/serval/blob/master/src/serval.py#L2168).
